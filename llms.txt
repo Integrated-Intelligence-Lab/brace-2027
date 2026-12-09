@@ -1,0 +1,9 @@
+# BRACE 2027
+
+> Brussels Research on AI Capabilities and Evaluation. 22–23 April 2027 at the Universitaire Stichting in Brussels.
+
+## Conference information
+
+- [Conference website](https://integrated-intelligence-lab.github.io/brace-2027/): Topics, important dates, and the AI-only review experiment.
+- [Call for papers](https://integrated-intelligence-lab.github.io/brace-2027/#submit): Scope and submission guidelines.
+- [VUB registration](https://www.vub.be/en/brace-2027-registration): Official form and fees. No paper submission is required to attend.
