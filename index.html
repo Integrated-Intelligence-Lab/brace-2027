@@ -1,0 +1,1086 @@
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>BRACE 2027 · Brussels Research on AI Capabilities and Evaluation</title><meta name="description" content="BRACE is a conference on AI evaluation and an experiment in AI-only peer review, in Brussels on 22–23 April 2027. No paper submission is required to attend.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: a small print run on white. Lines and type in one deep aubergine ink; six soft flat inks
+   (peach, butter, sage, sky, lilac, rose) colour the title field and the figure panels; a single orange
+   is kept for accents and for whatever moves. The full name is collapsed into its acronym by a computed
+   underbrace, and the figures sit in ligne claire panels with orange caption boxes. */
+:root{
+  --paper:#fcfaf7; --wash:#f1ecf8; --panel:#ffffff; --ink:#26223a; --text:#2e2a42; --soft:#5d5873; --rule:rgba(38,34,58,.2);
+  --accent:#ee5a24; --on-accent:#1b1830; --tint:#ffffff; --accent-text:#b5431b; --blend:multiply;
+  --p1:#ffdcc8; --p2:#ffecb3; --p3:#d4ead7; --p4:#d3e6f6; --p5:#e2dbf6; --p6:#fad7e0;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"STIX Two Text","Times New Roman",Times,serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --line:2px; --wrap:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#14121d; --wash:#1c1930; --panel:#1b1829; --ink:#f1edf7; --text:#e7e3f0; --soft:#aaa4c0; --rule:rgba(255,255,255,.2);
+    --accent:#ff7a45; --on-accent:#1b1830; --tint:#6f6a8c; --accent-text:#ff9d73; --blend:screen;
+    --p1:#40302a; --p2:#3b3421; --p3:#23372c; --p4:#213243; --p5:#2e2a48; --p6:#402833;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14121d; --wash:#1c1930; --panel:#1b1829; --ink:#f1edf7; --text:#e7e3f0; --soft:#aaa4c0; --rule:rgba(255,255,255,.2);
+    --accent:#ff7a45; --on-accent:#1b1830; --tint:#6f6a8c; --accent-text:#ff9d73; --blend:screen;
+    --p1:#40302a; --p2:#3b3421; --p3:#23372c; --p4:#213243; --p5:#2e2a48; --p6:#402833;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--text);font-family:var(--body);font-size:1.125rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(clamp(16px,4vw,44px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,44px),env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(3.25rem,8vw,6rem)}
+.sec.tight{padding-top:0}
+h2{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1.02;letter-spacing:-.012em;margin:0 0 1.1rem;text-wrap:balance;color:var(--ink)}
+h3{color:var(--ink)}
+p{margin:0 0 1rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase}
+.sel{user-select:all;font-family:var(--mono);font-size:.9em}
+
+/* ---------- title field ---------- */
+.hero{position:relative;overflow:hidden;color:var(--ink);border-bottom:var(--line) solid var(--ink)}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--grain,none);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .wrap{padding-block:1.1rem clamp(2.5rem,6vw,4.5rem)}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem}
+.mark{font:600 1.05rem/1 var(--mono);text-decoration:none;letter-spacing:.02em}
+.top nav{display:flex;flex-wrap:wrap;gap:.3rem 1.15rem}
+.top nav a{font:600 .72rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:.45rem 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.top nav a.out{color:var(--accent-text)}
+.where{text-align:center;margin:clamp(2.25rem,6.5vw,4.75rem) 0 0;font-weight:600;color:var(--ink)}
+.name{font-family:var(--display);font-weight:500;font-size:clamp(1.3rem,3.3vw,2.6rem);line-height:1.12;text-align:center;text-wrap:balance;margin:.7rem 0 0}
+.name b{font-weight:900}
+.underbrace{display:block;width:100%;height:clamp(40px,6.4vw,84px);margin-top:.55rem}
+.acro{font-family:var(--display);font-weight:900;font-stretch:125%;font-size:min(19vw,16rem);line-height:.84;letter-spacing:-.02em;text-align:center;margin:.12em 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.hero-graph{max-width:49rem;margin:clamp(1.5rem,4vw,2.4rem) auto 0}
+.role-plot{position:relative;margin:0 0 1.15rem;padding:clamp(.85rem,2.4vw,1.4rem);padding-top:2.05rem;background:var(--panel);border:var(--line) solid var(--ink);color:var(--ink)}
+.role-plot h2{margin:.4rem 0 1.15rem;font:800 clamp(1.4rem,3vw,2rem)/1.1 var(--display)}
+.plot-axis{display:flex;align-items:center;justify-content:space-between;gap:.55rem;color:var(--soft);font:500 .78rem/1.3 var(--mono)}
+.plot-axis label{color:var(--ink);font-weight:600}
+.plot-slider{display:block;width:100%;height:2.75rem;margin:0 0 .25rem;accent-color:var(--accent);cursor:ew-resize}
+.plot-slider:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.plot-purpose:first-child{background:color-mix(in srgb,var(--accent) var(--conference-glow, 6%),transparent)}
+.plot-purpose:last-child{background:color-mix(in srgb,var(--accent) var(--experiment-glow, 6%),transparent)}
+.plot-discovery{margin:.85rem 0 0;padding-top:.7rem;border-top:1px dashed var(--rule);min-height:3.3em;font:400 1rem/1.35 var(--body)}
+.hero-invitation{margin:.85rem auto 0;max-width:42rem;text-align:center;text-wrap:balance;font:400 1rem/1.35 var(--body)}
+.plot-purposes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:var(--line) solid var(--ink)}
+.plot-purpose{position:relative;text-align:center;padding:1rem clamp(.35rem,2vw,1.2rem) .1rem}
+.plot-purpose+.plot-purpose{border-left:1px dashed var(--rule)}
+.plot-purpose::before{content:"";position:absolute;top:-.37rem;left:50%;width:.62rem;height:.62rem;transform:translateX(-50%);background:var(--accent);border:1px solid var(--ink);border-radius:50%}
+.plot-purpose+.plot-purpose::before{border-radius:1px}
+.plot-tick{min-height:2.6em;font-size:clamp(.72rem,1.6vw,.86rem);line-height:1.3;color:var(--soft)}
+.plot-purpose h3{margin:.1rem 0 .4rem;font:800 clamp(1rem,2.7vw,1.35rem)/1.1 var(--display);overflow-wrap:anywhere}
+.plot-purpose p{margin:0;font:400 1rem/1.35 var(--body)}
+.hero-graph .cta{justify-content:center}
+#dates h2 .year{font:600 .47em/1 var(--mono);color:var(--soft);white-space:nowrap}
+.hero-purposes>div{border:var(--line) solid var(--ink);background:var(--panel);color:var(--text);padding:.8rem 1rem}
+.hero-purposes h2{font:800 1.15rem/1.15 var(--display);margin:0 0 .4rem}
+.hero-purposes p{margin:0;font:400 1rem/1.4 var(--body)}
+
+/* ---------- buttons ---------- */
+.btn{--sh:var(--ink);display:inline-block;font:600 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--on-accent);background:var(--accent);border:var(--line) solid var(--sh);padding:.72rem .9rem;cursor:pointer;box-shadow:3px 3px 0 var(--sh);transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--sh)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--sh)}
+.btn.plain{background:var(--panel);color:var(--ink)}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+
+/* ---------- panels ---------- */
+.panel{position:relative;background:var(--panel);border:var(--line) solid var(--ink);display:flex;flex-direction:column;min-width:0;margin:0}
+.panel canvas{display:block;width:100%;max-width:100%;aspect-ratio:4/3;background:var(--pc,transparent)}
+.tag{position:absolute;top:calc(-1*var(--line));left:calc(-1*var(--line));z-index:1;background:var(--accent);color:var(--on-accent);border:var(--line) solid var(--ink);font:600 .68rem/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;padding:.42rem .55rem}
+.txt{border-top:var(--line) solid var(--ink);padding:.95rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.txt h3{font-family:var(--display);font-weight:700;font-stretch:106%;font-size:1.22rem;line-height:1.14;margin:0;text-wrap:balance}
+.txt p{margin:0;font-size:1.02rem;line-height:1.42}
+.txt .cap,.cap{font:400 .75rem/1.55 var(--mono);color:var(--soft);margin:0}
+.txt .cap{margin-top:auto;padding-top:.35rem}
+
+/* ---------- about, call for papers ---------- */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.75rem,5vw,4rem);align-items:start}
+.split .copy{max-width:60ch}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem;margin:1.5rem 0 0;padding:1rem 0;border-block:1px solid var(--rule);font-size:1.16rem;line-height:1.45}
+.eq .n{font-variant-numeric:tabular-nums;color:var(--soft)}
+.draft{border:var(--line) dashed var(--accent);padding:.85rem 1rem;font-size:1rem;line-height:1.45;margin:1.3rem 0 0}
+.draft .mono{display:block;color:var(--ink);font-weight:600;margin-bottom:.3rem}
+.also{list-style:none;margin:.6rem 0 0;padding:0;columns:2;column-gap:1.6rem;font-size:1rem;line-height:1.38}
+.also li{position:relative;break-inside:avoid;padding:.28rem 0 .28rem 1.1rem}
+.also li::before{content:"";position:absolute;left:0;top:.95em;width:.55rem;height:var(--line);background:var(--accent)}
+.guidance-heading{margin:2rem 0 .8rem;font:800 1.35rem/1.2 var(--display)}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.7rem clamp(1.2rem,2.6vw,2.2rem)}
+.rules li{border-top:var(--line) solid var(--ink);padding-top:.75rem;min-width:0}
+.rules li.key{border-top-color:var(--accent)}
+.rules h3{font-family:var(--display);font-weight:700;font-stretch:106%;font-size:1.14rem;line-height:1.18;margin:0 0 .35rem}
+.rules p{margin:0;font-size:1rem;line-height:1.45}
+
+/* ---------- topics ---------- */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem 2rem;margin-bottom:1.6rem}
+.head .intro{max-width:54ch;margin:0}
+.head h2{margin-bottom:.7rem}
+.seedbar{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.seedbar .mono b{font-weight:600;font-variant-numeric:tabular-nums}
+.planche{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.7vw,1.4rem)}
+
+/* ---------- experiment ---------- */
+.band{background:var(--wash)}
+.band mark{background:var(--accent);color:var(--on-accent);padding:0 .14em}
+.band h2{max-width:18ch}
+.band .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:end;margin-bottom:2rem}
+.band .cols p{margin:0;max-width:58ch}
+.band .panel{color:var(--text)}
+.band .panel canvas{aspect-ratio:3/1}
+.band .panel .cap{border-top:var(--line) solid var(--ink);padding:.7rem 1rem .8rem}
+.pledges{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem clamp(1rem,2.4vw,2rem)}
+.pledges li{border-top:var(--line) solid var(--ink);padding-top:.8rem;min-width:0}
+.pledges .mono{display:block;color:var(--accent-text);margin-bottom:.45rem;font-weight:600}
+.pledges p{margin:0;font-size:1.04rem;line-height:1.42}
+
+/* ---------- register, dates, venue, people ---------- */
+.panel.reg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;padding:clamp(1.4rem,3vw,2.3rem)}
+.reg h2{margin-bottom:.8rem}
+.reg .btn{margin-top:.4rem}
+.fees-wrap{overflow-x:auto;min-width:0}
+.fees{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem}
+.fees th{font:600 .7rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:left;padding:.5rem .6rem .5rem 0;border-bottom:var(--line) solid var(--ink)}
+.fees td{padding:.6rem .6rem .6rem 0;border-bottom:1px solid var(--rule)}
+.fees td+td,.fees th+th{text-align:right;padding-right:0;padding-left:.6rem;white-space:nowrap}
+.fine{font-size:.96rem;line-height:1.45;margin:.9rem 0 0}
+.practical{margin-top:clamp(3rem,7vw,5rem)}
+#dates .axis{max-width:42rem}
+.axis{list-style:none;margin:1.6rem 0 0;padding:0}
+.axis li{position:relative;display:grid;grid-template-columns:5.4rem minmax(0,1fr);gap:.9rem;align-items:baseline;border-left:var(--line) solid var(--ink);padding:0 0 .5rem 1.5rem;min-height:calc(var(--d,0) * .6rem)}
+.axis li:last-child{min-height:0;padding-bottom:.1rem;border-left-color:transparent}
+.axis li:last-child::after{content:"";position:absolute;left:calc(-1*var(--line));top:0;width:var(--line);height:.72rem;background:var(--ink)}
+.axis li::before{content:"";position:absolute;left:-9px;top:calc(.72rem - 1px);width:16px;height:var(--line);background:var(--ink)}
+.axis li.set::before{background:var(--accent);height:10px;width:10px;left:-6px;top:calc(.72rem - 5px);border-radius:50%;z-index:1}
+.axis li.minor h3{font-weight:500}
+.axis .t{font-family:var(--display);font-weight:800;font-stretch:106%;font-size:1.12rem;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums}
+.axis h3{font-family:var(--display);font-weight:700;font-stretch:106%;font-size:1.2rem;line-height:1.2;margin:0}
+.axis p{margin:.2rem 0 0;font-size:1rem;line-height:1.4}
+.axis .tba,.roles p{font:400 .75rem/1.5 var(--mono);color:var(--soft);letter-spacing:.06em;text-transform:uppercase}
+.venue-visuals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(.85rem,2vw,1.4rem);margin-top:1.4rem}
+.venue-map iframe{display:block;width:100%;aspect-ratio:4/3;min-height:17rem;border:0;background:var(--panel)}
+.venue-map a{display:block;padding:.6rem .8rem;font:500 .85rem/1.35 var(--mono);border-top:1px solid var(--rule)}
+@media(max-width:680px){.venue-visuals{grid-template-columns:minmax(0,1fr)}}
+.roles{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem clamp(1rem,2.4vw,2rem)}
+.roles li{border-top:var(--line) solid var(--ink);padding-top:.75rem;min-width:0}
+.roles h3{font-family:var(--display);font-weight:700;font-stretch:106%;font-size:1.12rem;line-height:1.2;margin:0}
+.roles p{margin:.3rem 0 0}
+.roles p.who{font:400 1.04rem/1.45 var(--body);letter-spacing:0;text-transform:none;color:var(--text)}
+
+/* ---------- footer ---------- */
+footer{border-top:var(--line) solid var(--ink)}
+footer .wrap{padding-block:2.2rem 3rem;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1.5rem clamp(2rem,6vw,5rem)}
+footer p{font:400 .8rem/1.6 var(--mono);color:var(--soft);margin:0 0 .8rem;max-width:68ch}
+footer .mark{color:var(--ink);display:inline-block;margin-bottom:.9rem}
+footer strong{color:var(--ink);font-weight:600}
+
+@media (max-width:1100px){
+  .planche{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1000px){
+  .pledges,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .split,.band .cols,.practical,.panel.reg,footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .band .panel canvas{aspect-ratio:4/3}
+}
+@media (max-width:620px){
+  .planche,.pledges,.rules,.roles{grid-template-columns:minmax(0,1fr)}
+  .also{columns:1}
+  body{font-size:1.06rem}
+}
+</style>
+
+<div class="hero" id="top">
+  <canvas class="hero-art" id="fig0" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="#top" aria-label="BRACE, top of page">{BRACE}</a>
+      <nav aria-label="Sections">
+        <a href="#dates">Important dates</a>
+        <a href="#about">About</a>
+        <a href="#topics">Topics</a>
+        <a href="#experiment">Experiment</a>
+        <a href="#submit">Submit</a>
+        <a href="#venue">Venue</a>
+        <a href="#people">People</a>
+        <a class="out" href="#register">Register</a>
+      </nav>
+    </header>
+
+    <p class="where mono">Universitaire Stichting, Brussels · 22–23 April 2027</p>
+    <h1 class="name" id="name"><span id="nameTxt"><b>B</b>russels <b>R</b>esearch on <b>A</b>I <b>C</b>apabilities and <b>E</b>valuation</span></h1>
+    <canvas class="underbrace" id="fig1" role="img" aria-label="A curly brace under the full conference name, pointing down at the acronym BRACE. It is plotted from four logistic curves."></canvas>
+    <p class="acro">BRACE</p>
+
+    <div class="hero-graph">
+      <figure class="role-plot" aria-labelledby="role-plot-title">
+        <span class="tag">Fig. 1</span>
+        <h2 id="role-plot-title">AI on both sides of the clipboard</h2>
+        <div id="role-slider-controls" hidden>
+          <div class="plot-axis">
+            <label for="ai-role-focus">Role of AI</label>
+            <span id="role-slider-hint">Drag or use arrow keys to explore</span>
+          </div>
+          <input class="plot-slider" id="ai-role-focus" type="range" min="0" max="100" step="1" value="50" aria-valuetext="Both roles" aria-describedby="role-slider-hint" aria-controls="role-discovery">
+        </div>
+        <div class="plot-purposes">
+          <div class="plot-purpose">
+            <div class="plot-tick mono">Object of study</div>
+            <h3>Conference</h3>
+            <p>Share findings and debate how to evaluate AI.</p>
+          </div>
+          <div class="plot-purpose">
+            <div class="plot-tick mono">Reviewer under study</div>
+            <h3>Experiment</h3>
+            <p>Test AI-only peer review at the conference itself.</p>
+          </div>
+        </div>
+        <p class="plot-discovery" id="role-discovery" aria-live="polite" aria-atomic="true">At BRACE, the systems we study also take a turn as reviewers.</p>
+      </figure>
+      <div class="cta">
+          <a class="btn" href="https://www.vub.be/en/brace-2027-registration" target="_blank" rel="noopener">Register</a>
+          <a class="btn ghost" href="#submit">Call for papers</a>
+        </div>
+      <p class="hero-invitation">Join us in Brussels to discover new ways to evaluate AI and debate what those evaluations should tell us.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="sec" id="dates">
+    <div class="wrap">
+      <h2>Important dates <span class="year">2027</span></h2>
+      <ol class="axis">
+        <li><span class="t"><time datetime="2027-01-11">11 Jan</time></span><div><h3>Submissions open</h3></div></li>
+        <li><span class="t"><time datetime="2027-02-15">15 Feb</time></span><div><h3>Submission deadline</h3></div></li>
+        <li><span class="t"><time datetime="2027-03-08">8 Mar</time></span><div><h3>Reviews released</h3></div></li>
+        <li><span class="t"><time datetime="2027-03-22">22 Mar</time></span><div><h3>Meta-reviews and acceptance decisions released</h3></div></li>
+        <li class="set"><span class="t">22–23 Apr</span><div><h3>Conference in Brussels</h3></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap split">
+      <div class="copy">
+        <h2>What should an evaluation tell us?</h2>
+        <p>What can a benchmark tell us about a system’s capabilities? Do those results hold across settings? And how can we tell when an AI evaluator gets it wrong?</p>
+      </div>
+      <figure class="panel">
+        <span class="tag">Fig. 2</span>
+        <canvas id="fig2" style="--pc:var(--p4)" role="img" aria-label="A family of S-shaped item response curves. A vertical line marking one simulated system drifts slowly left and right."></canvas>
+        <figcaption hidden class="txt"><p class="cap" id="cap2">Item response curves, P(correct) = σ(a(θ − b)), for simulated benchmark items.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec tight" id="topics">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2>Topics</h2>
+          <p class="intro">Relevant topics include the six below. The figures are simulations, not evaluation results.</p>
+        </div>
+        <div class="seedbar">
+          <span class="mono">seed = <b data-seed>42</b></span>
+          <button class="btn" type="button" id="resample" data-resample>Resample all figures</button>
+          <button class="btn plain" type="button" id="reset42" data-reset hidden>Back to 42</button>
+        </div>
+      </div>
+
+      <div class="planche">
+        <article class="panel">
+          <span class="tag">Fig. 3</span>
+          <canvas id="fig3" style="--pc:var(--p3)" role="img" aria-label="A branching tree of simulated agent rollouts. Some branches end in success, others fail. A dot replays one rollout at a time."></canvas>
+          <div class="txt">
+            <h3>AI agents and their infrastructure</h3>
+            <p>Evaluating systems that plan, call tools and act over many steps, and the harnesses that run them.</p>
+            <p hidden class="cap" id="cap3">Simulated agent rollouts as a branching tree.</p>
+          </div>
+        </article>
+        <article class="panel">
+          <span class="tag">Fig. 4</span>
+          <canvas id="fig4" style="--pc:var(--p2)" role="img" aria-label="A five by five agreement matrix between two simulated judges, with Cohen's kappa. New answers keep arriving."></canvas>
+          <div class="txt">
+            <h3>LLM-as-a-judge</h3>
+            <p>Methods in which large language models themselves act as evaluators.</p>
+            <p hidden class="cap" id="cap4">Agreement between two simulated judges.</p>
+          </div>
+        </article>
+        <article class="panel">
+          <span class="tag">Fig. 5</span>
+          <canvas id="fig5" style="--pc:var(--p5)" role="img" aria-label="Five vectors that spread from a random start into a regular pentagon. The figure turns slowly."></canvas>
+          <div class="txt">
+            <h3>Reasoning and mechanistic interpretability</h3>
+            <p>What a model computes on the way to its answer, and how to check that against its internals.</p>
+            <p hidden class="cap" id="cap5">Five feature directions in two dimensions settle into a pentagon.</p>
+          </div>
+        </article>
+        <article class="panel">
+          <span class="tag">Fig. 6</span>
+          <canvas id="fig6" style="--pc:var(--p6)" role="img" aria-label="A contour map of a simulated risk surface. A search path climbs it towards a marked failure region, replayed in a loop."></canvas>
+          <div class="txt">
+            <h3>Responsible and safe AI</h3>
+            <p>Measuring the behaviour that matters once systems are deployed, including the ways they fail.</p>
+            <p hidden class="cap" id="cap6">A red-team search on a simulated risk surface.</p>
+          </div>
+        </article>
+        <article class="panel">
+          <span class="tag">Fig. 7</span>
+          <canvas id="fig7" style="--pc:var(--p1)" role="img" aria-label="Random points in a square. The share under a quarter circle gives a running estimate of pi."></canvas>
+          <div class="txt">
+            <h3>Automation of scientific research</h3>
+            <p>AI systems that propose, run and write up research, and how to assess what they produce.</p>
+            <p hidden class="cap" id="cap7">An experiment that keeps running: a Monte Carlo estimate of π.</p>
+          </div>
+        </article>
+        <article class="panel">
+          <span class="tag">Fig. 8</span>
+          <canvas id="fig8" style="--pc:var(--p4)" role="img" aria-label="Three small plots: a learning curve, a spiral of prime numbers, and the detected edges of a shape. An orange marker moves through each."></canvas>
+          <div class="txt">
+            <h3>Domain-specific evaluation</h3>
+            <p>Evaluation in education, mathematics, computer vision and other fields with their own standards of evidence.</p>
+            <p hidden class="cap" id="cap8">A learning curve, a prime spiral and an edge detector.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec band" id="experiment">
+    <div class="wrap">
+      <div class="cols">
+        <h2>A peer review process carried out <mark>entirely by AI</mark></h2>
+        <p>How faithfully can AI reviewers represent and assess the work authors submit?</p>
+      </div>
+      <figure class="panel">
+        <span class="tag">Fig. 9</span>
+        <canvas id="fig9" style="--pc:var(--p2)" role="img" aria-label="Review overview: submission, AI reviews, AI meta-review and decision."></canvas>
+        <figcaption hidden class="cap" id="cap9">Illustration of the review process. AI systems review each submission in parallel and produce the meta-review and acceptance decision. The paths shown do not indicate the actual number of reviewers.</figcaption>
+      </figure>
+      <ul class="pledges">
+        <li><span class="mono">AI-only review</span><p>By submitting, authors agree to AI processing of their paper. AI generates the reviews, meta-review and acceptance decision. BRACE compares independent AI reviewers with a review that explicitly checks how the paper connects claims and evidence.</p></li>
+        <li><span class="mono">No standard rebuttal</span><p>Authors can flag a material misreading, including a parsing error, and ask the organisers to reassess the review.</p></li>
+        <li><span class="mono">Protocol first, publication later</span><p>The review protocol is set in advance. BRACE plans to publish it after the conference.</p></li>
+        <li><span class="mono">Optional research reuse</span><p>Authors may opt in to sharing accepted or declined submissions and associated review data with other research projects. This requires separate permission and does not affect acceptance.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="submit">
+    <div class="wrap">
+      <div class="split">
+        <div class="copy">
+          <h2>Call for papers</h2>
+          <p>We welcome papers on the topics below and on related questions about evaluating AI or using AI as an evaluator.</p>
+          <ul class="also">
+            <li>Evaluation of AI agents, tool use and agent infrastructure</li>
+            <li>Evaluation methodologies, benchmarks and meta-evaluation</li>
+            <li>LLM-as-a-judge methods</li>
+            <li>AI reasoning and mechanistic interpretability</li>
+            <li>Responsible and safe AI</li>
+            <li>Automation of scientific research</li>
+            <li>Synthetic data generation and evaluation</li>
+            <li>Domain-specific evaluation, including education, mathematics and computer vision</li>
+          </ul>
+        </div>
+        <figure class="panel">
+          <span class="tag">Fig. 10</span>
+          <canvas id="fig10" style="--pc:var(--p5)" role="img" aria-label="A page being read from top to bottom by a scanning line. A line of hidden text turns orange when the scan reaches it."></canvas>
+          <figcaption hidden class="txt"><p class="cap" id="cap10">Illustration for rule 5. Type that a human cannot see on the page is ordinary text to a machine reader. The orange line is a simulated hidden instruction, and it shows as soon as the scan reaches it.</p></figcaption>
+        </figure>
+      </div>
+
+      <h3 class="guidance-heading">Submission guidelines</h3>
+      <ul class="rules">
+        <li><h3>We welcome many kinds of papers</h3><p>You can submit empirical, methodological, theoretical or position papers, as well as benchmarks and negative results.</p></li>
+        <li><h3>One non-archival track</h3><p>Papers under review or accepted elsewhere are welcome if the other venue permits it. BRACE reviews all submissions.</p></li>
+        <li><h3>No template required</h3><p>Use your existing manuscript. We encourage roughly 9 pages of main text, excluding references and appendices, but there is no strict page limit. Submit an English PDF with selectable text through OpenReview.</p></li>
+        <li><h3>Reproducible results</h3><p>Where applicable, report AI systems, versions, access dates, prompts, sample sizes, runs, seeds, and uncertainty for key results. Share code and data where possible.</p></li>
+        <li><h3>Present in Brussels if accepted</h3><p>At least one author per accepted paper must register and present in Brussels.</p></li>
+      </ul>
+      <h3 class="guidance-heading">Before you submit</h3>
+      <ul class="rules">
+        <li class="key"><h3>Do not manipulate reviewers</h3><p>Do not use visible or hidden content to address or steer AI reviewers, including in metadata, alt text or figures. All papers are screened; violations mean rejection without review.</p></li>
+        <li><h3>Please disclose AI assistance</h3><p>Briefly disclose AI use in research or writing. Authors remain responsible for every claim.</p></li>
+        <li><h3>Follow your institution’s ethics rules</h3><p>Confirm compliance with institutional ethics rules, report required approvals for human-participant research, and follow responsible disclosure for safety risks. Clear breaches may lead to rejection or withdrawal.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec tight" id="register">
+    <div class="wrap">
+      <div class="panel reg">
+        <div>
+          <h2>Register</h2>
+          <p><strong>Everyone interested in how we evaluate AI is welcome to join us. You don’t need to submit a paper to attend.</strong></p>
+          <p>BRACE 2027 takes place on 22–23 April 2027 at the Universitaire Stichting in Brussels. PhD students, professors and other academic staff register through the official form of the Vrije Universiteit Brussel, which handles registration and payment.</p>
+          <a class="btn" href="https://www.vub.be/en/brace-2027-registration" target="_blank" rel="noopener">Open the registration form</a>
+          <p class="fine">Industry and company representatives are welcome to apply, by email to <span class="sel">datalab@vub.be</span>. Places are limited and subject to approval by the organising committee.</p>
+        </div>
+        <div>
+          <p class="fine"><strong>Registration deadlines:</strong> Early bird <time datetime="2027-03-29">29 March 2027</time> · Regular <time datetime="2027-04-09">9 April 2027</time>.</p>
+          <div class="fees-wrap">
+            <table class="fees">
+              <thead><tr><th scope="col">Category</th><th scope="col">Early bird</th><th scope="col">Regular</th></tr></thead>
+              <tbody>
+                <tr><td>PhD student</td><td>€180</td><td>€200</td></tr>
+                <tr><td>Academic, postdoc or professor</td><td>€260</td><td>€300</td></tr>
+                <tr><td>Reception and walking dinner</td><td>+ €65</td><td>+ €65</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">The fee covers all conference sessions, coffee breaks and lunches. The optional reception and walking dinner take place on 22 April 2027 at 18:00.</p>
+        </div>
+      </div>
+
+      <div class="practical">
+        <div class="venue" id="venue">
+          <h2>Brussels</h2>
+          <p>Universitaire Stichting<br>Egmontstraat 11<br>1000 Brussel, Belgium</p>
+          <div class="venue-visuals">
+          <figure class="panel">
+            <span class="tag">Fig. 11</span>
+            <canvas id="fig11" style="--pc:var(--p3)" role="img" aria-label="A rotating body-centred cubic unit cell balanced on one corner: nine spheres joined by twenty tubes, the shape of the Atomium."></canvas>
+            <figcaption hidden class="txt"><p class="cap">A body-centred cubic unit cell balanced on one corner, with nine atoms and twenty bonds. Enlarged 165 billion times in steel, it is the Atomium.</p></figcaption>
+          </figure>
+            <div class="panel venue-map">
+              <iframe title="Google Maps showing Universitaire Stichting, Egmontstraat 11, Brussels" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2519.5769579371768!2d4.365505499999999!3d50.8389994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3c485b0a8e1d5%3A0xa90a9a76efbb3d8c!2sUniversitaire%20Stichting!5e0!3m2!1snl!2sbe!4v1796829005005!5m2!1snl!2sbe"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight" id="people">
+    <div class="wrap">
+      <h2>Organising committee</h2>
+      <ul class="roles">
+        <li>Vincent Ginis</li>
+        <li>Andres Algaba</li>
+        <li>Marthe Ballon</li>
+        <li>Seorin Kim</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="mark" href="#top">{BRACE}</a>
+      <p><strong>Colophon.</strong> All eleven figures on this page are computed in your browser, from mathematical models and a random seed. The page contains no photographs and no generated images. The figures illustrate methods. None of them reports real evaluation results.</p>
+      <p>The colours are flat inks on white, as in a small print run. The orange is a nod to the Vrije Universiteit Brussel.</p>
+    </div>
+    <div>
+      <p><strong>Brussels Research on AI Capabilities and Evaluation</strong></p>
+      <p>22–23 April 2027 · Universitaire Stichting, Brussels</p>
+      <p>Current seed: <strong data-seed>42</strong></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+'use strict';
+const root = document.documentElement;
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let SEED = 42;
+
+/* ---------- seeded randomness ---------- */
+function mulberry32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const stream = k => { const r = mulberry32((Math.imul(SEED, 2654435761) ^ Math.imul(k + 1, 40503)) >>> 0); r(); r(); return r; };
+const gauss = r => { let u = 0; while (!u) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); };
+const sig = z => 1 / (1 + Math.exp(-z));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const fmt = n => n.toLocaleString('en-GB');
+const minus = s => s.replace('-', '−');
+
+/* ---------- theme colours ---------- */
+const C = {};
+function readColours(){
+  const s = getComputedStyle(root);
+  for (const [k, v] of Object.entries({paper: '--paper', panel: '--panel', ink: '--ink', soft: '--soft', rule: '--rule', accent: '--accent', on: '--on-accent', tint: '--tint'})) C[k] = s.getPropertyValue(v).trim();
+  C.p = [1, 2, 3, 4, 5, 6].map(i => s.getPropertyValue('--p' + i).trim()); C.blend = s.getPropertyValue('--blend').trim() || 'multiply';
+}
+
+/* ---------- figure plumbing: setup once per seed and size, draw every frame ---------- */
+const figs = [];
+const clock = () => reduce.matches ? 3.1 : performance.now() / 1000;
+function fig(id, n, o){
+  const cv = document.getElementById(id); if (!cv) return null;
+  const f = Object.assign({}, o, {cv, n, seen: true, key: '', m: null, cap: o.cap ? document.getElementById(o.cap) : null});
+  figs.push(f); return f;
+}
+function paint(f, t = clock()){
+  const b = f.cv.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height);
+  if (w < 20 || h < 20) return;
+  const dpr = Math.min(window.devicePixelRatio || 1, f.maxDpr || 2.5), W = Math.round(w * dpr), H = Math.round(h * dpr);
+  if (f.cv.width !== W || f.cv.height !== H){ f.cv.width = W; f.cv.height = H; }
+  const g = f.cv.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); g.lineJoin = g.lineCap = 'round'; g.setLineDash([]);
+  const key = SEED + '|' + w + '|' + h;
+  if (f.key !== key){ f.key = key; f.m = f.setup ? f.setup(stream(f.n), w, h, f) : {}; }
+  f.draw(g, w, h, t, f.m, f);
+}
+const paintAll = () => figs.forEach(f => paint(f));
+
+/* ---------- drawing helpers: one line weight family, flat fills ---------- */
+const MONO = '400 11px "JetBrains Mono", ui-monospace, Menlo, monospace';
+const MONOB = '600 11px "JetBrains Mono", ui-monospace, Menlo, monospace';
+const BIG = '800 30px Archivo, "Arial Narrow", Arial, sans-serif';
+function line(g, pts, col, lw){ g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); }
+function dot(g, x, y, r, fill, stroke, lw = 1.5){ g.beginPath(); g.arc(x, y, r, 0, 6.2832); if (fill){ g.fillStyle = fill; g.fill(); } if (stroke){ g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } }
+function cross(g, x, y, s, col, lw = 1.5){ g.beginPath(); g.moveTo(x - s, y - s); g.lineTo(x + s, y + s); g.moveTo(x + s, y - s); g.lineTo(x - s, y + s); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); }
+function label(g, s, x, y, o = {}){ g.font = o.font || MONO; g.fillStyle = o.col || C.soft; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic'; g.fillText(s, x, y); }
+function vlabel(g, s, x, y, o = {}){ g.save(); g.translate(x, y); g.rotate(-Math.PI / 2); label(g, s, 0, 0, o); g.restore(); }
+function stroke(g, path, col, lw){ g.strokeStyle = col; g.lineWidth = lw; g.stroke(path); }
+/* The brace: two logistic steps per half, mirrored. 0 at the tips, 1/2 on the shoulders, 1 at the cusp. */
+function brace(g, x0, x1, yTip, yCusp, beta, col, lw){
+  const n = 2 * Math.max(60, Math.round(Math.abs(x1 - x0) / 3));
+  g.beginPath();
+  for (let i = 0; i <= n; i++){
+    const x = i / n, u = x <= .5 ? x : 1 - x, y = sig(beta * u) + sig(beta * (u - .5)) - .5;
+    const X = x0 + x * (x1 - x0), Y = yTip + y * (yCusp - yTip);
+    i ? g.lineTo(X, Y) : g.moveTo(X, Y);
+  }
+  g.strokeStyle = col; g.lineWidth = lw; g.stroke();
+}
+function wilson(k, n){ const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, hw = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d; return [Math.max(0, c - hw), Math.min(1, c + hw)]; }
+
+/* ---------- the title field: five overprinted circles, drifting ---------- */
+fig('fig0', 0, {maxDpr: 1.5,
+  setup(r){
+    const base = [[.1, .2, .3], [.35, .8, .34], [.63, .24, .27], [.91, .66, .33], [.5, .52, .2]], cols = [1, 2, 3, 4, 5];
+    for (let i = cols.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [cols[i], cols[j]] = [cols[j], cols[i]]; }
+    return {sets: base.map(([x, y, q], i) => ({x: x + .08 * (r() - .5), y: y + .1 * (r() - .5), q: q * (.9 + .2 * r()), c: cols[i], a: 6.2832 * r(), b: 6.2832 * r()}))};
+  },
+  draw(g, w, h, t, m){
+    const u = Math.max(w * .5, h * .62), still = reduce.matches;
+    g.globalCompositeOperation = C.blend;
+    for (const s of m.sets){
+      const x = (s.x + (still ? 0 : .018 * Math.sin(t * .11 + s.a))) * w, y = (s.y + (still ? 0 : .03 * Math.cos(t * .09 + s.b))) * h;
+      g.beginPath(); g.arc(x, y, s.q * u * (still ? 1 : 1 + .03 * Math.sin(t * .13 + s.b)), 0, 6.2832); g.fillStyle = C.p[s.c]; g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+});
+
+/* ---------- Fig. 1: the underbrace. It tightens into shape on load, then breathes. ---------- */
+const F1 = fig('fig1', 1, {draw(g, w, h, t, m, f){
+  const lw = clamp(w / 200, 3, 6), still = reduce.matches;
+  if (f.t0 == null) f.t0 = t;
+  const k = still ? 1 : 1 - Math.pow(1 - Math.min(1, (t - f.t0) / 1.5), 3);
+  const beta = clamp(Math.round(5.2 * w / h), 5, 250) * (still ? 1 : 1 + .07 * Math.sin(t * .9));
+  brace(g, lw, w - lw, lw, h - lw, 5 + (beta - 5) * k, C.accent, lw);
+}});
+
+/* ---------- Fig. 2: item response curves; the system's ability drifts ---------- */
+fig('fig2', 2, {cap: 'cap2',
+  setup(r, w, h, f){
+    const n = 14, L = 46, R = 14, T = 46, B = 40, pw = w - L - R, ph = h - T - B;
+    const X = th => L + (th + 4) / 8 * pw, Y = p => T + (1 - p) * ph;
+    const items = Array.from({length: n}, () => ({b: -2.9 + 5.8 * r(), a: 1.25 * Math.exp(.4 * gauss(r)), u: 0}));
+    const curves = new Path2D();
+    for (const it of items) for (let i = 0; i <= 120; i++){ const th = -4 + 8 * i / 120, x = X(th), y = Y(sig(it.a * (th - it.b))); i ? curves.lineTo(x, y) : curves.moveTo(x, y); }
+    const th0 = -1 + 2 * r(); items.forEach(it => it.u = r());
+    f.cap.textContent = `Item response curves, P(correct) = σ(a(θ − b)), for ${n} simulated benchmark items. The orange line is one simulated system whose ability θ drifts back and forth. Filled dots are the items it answers. The same σ, summed and mirrored, draws the brace in Fig. 1.`;
+    return {n, L, T, pw, ph, X, Y, items, curves, th0};
+  },
+  draw(g, w, h, t, m){
+    const {L, T, pw, ph, X, Y} = m;
+    [0, .5, 1].forEach(p => line(g, [[L, Y(p)], [L + pw, Y(p)]], C.rule, 1));
+    stroke(g, m.curves, C.ink, 1.5);
+    const th = clamp(m.th0 + 1.1 * Math.sin(t * .33), -3.7, 3.7), x = X(th); let k = 0;
+    line(g, [[x, T - 4], [x, T + ph]], C.accent, 2.25);
+    for (const it of m.items){ const p = sig(it.a * (th - it.b)), ok = it.u < p; k += ok; dot(g, x, Y(p), 4.5, ok ? C.accent : C.panel, C.ink, 1.5); }
+    line(g, [[L, T], [L, T + ph], [L + pw, T + ph]], C.ink, 2);
+    [-4, -2, 0, 2, 4].forEach(v => { line(g, [[X(v), T + ph], [X(v), T + ph + 5]], C.ink, 1.5); label(g, minus(String(v)), X(v), T + ph + 19, {align: 'center'}); });
+    [[0, '0'], [.5, '.5'], [1, '1']].forEach(([p, s]) => { line(g, [[L - 5, Y(p)], [L, Y(p)]], C.ink, 1.5); label(g, s, L - 9, Y(p) + 4, {align: 'right'}); });
+    label(g, 'ability θ', L + pw, T + ph + 34, {align: 'right'});
+    vlabel(g, 'P(correct)', 14, T + ph / 2, {align: 'center'});
+    label(g, `θ = ${minus(th.toFixed(2))}   ${k} of ${m.n}`, clamp(x, L + 64, L + pw - 64), T - 11, {align: 'center', col: C.ink, font: MONOB});
+  }
+});
+
+/* ---------- Fig. 3: agent rollouts; one is replayed at a time ---------- */
+fig('fig3', 3, {cap: 'cap3',
+  setup(r, w, h, f){
+    const D = 6, CAP = 15, rootN = {d: 0, kids: [], up: null};
+    let level = [rootN];
+    for (let d = 0; d < D; d++){
+      const next = [];
+      level.forEach((nd, i) => {
+        if (d > 1 && r() < .14) return;                       // the rollout dies here
+        let k = r() < .5 ? 1 : (r() < .75 ? 2 : 3);
+        if (next.length + k + (level.length - i - 1) > CAP) k = 1;
+        for (let j = 0; j < k; j++){ const c = {d: d + 1, kids: [], up: nd}; nd.kids.push(c); next.push(c); }
+      });
+      level = next;
+    }
+    level.forEach(nd => { nd.end = true; nd.ok = r() < .55; });
+    let rows = 0, wins = 0; const all = [], leaves = [];
+    (function lay(nd){
+      all.push(nd);
+      if (!nd.kids.length){ nd.row = rows++; nd.win = !!(nd.end && nd.ok); wins += nd.win; leaves.push(nd); }
+      else { nd.kids.forEach(lay); nd.row = (nd.kids[0].row + nd.kids[nd.kids.length - 1].row) / 2; nd.win = nd.kids.some(c => c.win); }
+    })(rootN);
+    const L = 26, R = 20, T = 34, B = 30, pw = w - L - R, ph = h - T - B;
+    all.forEach(nd => { nd.x = L + nd.d * pw / D; nd.y = T + (nd.row + .5) * ph / rows; });
+    const win = new Path2D(), lose = new Path2D();
+    all.forEach(nd => nd.kids.forEach(c => { const p = c.win ? win : lose, mx = (nd.x + c.x) / 2; p.moveTo(nd.x, nd.y); p.bezierCurveTo(mx, nd.y, mx, c.y, c.x, c.y); }));
+    const order = leaves.map(lf => { const path = []; for (let q = lf; q; q = q.up) path.unshift(q); return path; });
+    for (let i = order.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    const [lo, hi] = wilson(wins, rows);
+    f.cap.textContent = `${wins} of ${rows} simulated rollouts finish the task (orange). That is ${Math.round(100 * wins / rows)}%, with a 95% Wilson interval of ${Math.round(100 * lo)} to ${Math.round(100 * hi)}%. The moving dot replays one rollout at a time.`;
+    return {all, rootN, win, lose, order, D, L, pw};
+  },
+  draw(g, w, h, t, m){
+    stroke(g, m.lose, C.rule, 1.5); stroke(g, m.win, C.ink, 2);
+    m.all.forEach(nd => {
+      if (nd === m.rootN) return;
+      if (nd.kids.length) dot(g, nd.x, nd.y, 2.6, nd.win ? C.ink : C.rule);
+      else if (nd.win) dot(g, nd.x, nd.y, 5, C.accent, C.ink, 1.5);
+      else cross(g, nd.x, nd.y, 3.5, C.ink, 1.5);
+    });
+    dot(g, m.rootN.x, m.rootN.y, 6, C.tint, C.ink, 1.5);
+    label(g, 'task', m.rootN.x - 8, m.rootN.y + 22);
+    label(g, `steps 1 to ${m.D}  →`, m.L + m.pw, h - 10, {align: 'right'});
+    const per = 3.6, ph = t / per, path = m.order[Math.floor(ph) % m.order.length], u = ph - Math.floor(ph);
+    const segs = path.length - 1, e = Math.min(1, u / .8), s = Math.min(segs - 1e-4, e * e * (3 - 2 * e) * segs), i = Math.floor(s), q = s - i, q1 = 1 - q;
+    const a = path[i], b = path[i + 1], mx = (a.x + b.x) / 2;
+    const x = q1 * q1 * q1 * a.x + 3 * q1 * q * mx + q * q * q * b.x, y = q1 * q1 * q1 * a.y + 3 * q1 * q1 * q * a.y + 3 * q1 * q * q * b.y + q * q * q * b.y;
+    if (u > .8) dot(g, x, y, 6 + 9 * (u - .8) / .2, null, C.ink, 1);
+    dot(g, x, y, 4, C.accent, C.ink, 1.5);
+  }
+});
+
+/* ---------- Fig. 4: two judges on a rolling sample ---------- */
+const bubble = v => v ? clamp(.45 * Math.sqrt(v / 12), .09, .48) : 0;
+fig('fig4', 4, {cap: 'cap4',
+  setup(r, w, h, f){
+    const N = 60, c5 = v => clamp(Math.round(v), 1, 5);
+    const one = () => { const q = gauss(r); return [c5(3 + 1.05 * (q + .45 * gauss(r))) - 1, c5(3.3 + 1.05 * (q + .65 * gauss(r))) - 1]; };
+    const items = Array.from({length: N}, one), cnt = Array.from({length: 5}, () => Array(5).fill(0));
+    items.forEach(([a, b]) => cnt[a][b]++);
+    const L = 44, T = 36, B = 40, side = Math.max(60, Math.min(h - T - B, w * .64 - L));
+    f.cap.textContent = `Two simulated judges score answers from 1 to 5. The matrix holds the latest ${N}, and a new answer replaces the oldest about once a second. Orange is agreement. Cohen's κ corrects agreement for chance, and it moves with the sample.`;
+    return {N, one, items, cnt, head: 0, next: null, L, T, side, cell: side / 5, rad: cnt.map(row => row.map(bubble))};
+  },
+  draw(g, w, h, t, m){
+    const {N, L, T, side, cell, cnt} = m, still = reduce.matches;
+    if (!still){
+      if (m.next == null || t - m.next > 4) m.next = t + 1.1;
+      for (let guard = 0; t >= m.next && guard < 2; guard++){
+        const old = m.items[m.head], nw = m.one();
+        cnt[old[0]][old[1]]--; cnt[nw[0]][nw[1]]++; m.items[m.head] = nw; m.head = (m.head + 1) % N; m.next += 1.1;
+      }
+    }
+    let agree = 0, pe = 0; const ra = Array(5).fill(0), rb = Array(5).fill(0);
+    cnt.forEach((row, i) => row.forEach((v, j) => { if (i === j) agree += v; ra[i] += v; rb[j] += v; }));
+    for (let i = 0; i < 5; i++) pe += ra[i] * rb[i] / (N * N);
+    const po = agree / N, kappa = (po - pe) / (1 - pe);
+    const X = a => L + (a + .5) * cell, Y = b => T + side - (b + .5) * cell;
+    for (let i = 1; i < 5; i++){ line(g, [[L + i * cell, T], [L + i * cell, T + side]], C.rule, 1); line(g, [[L, T + i * cell], [L + side, T + i * cell]], C.rule, 1); }
+    g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(L, T, side, side);
+    cnt.forEach((row, a) => row.forEach((v, b) => {
+      const target = bubble(v); m.rad[a][b] = still ? target : m.rad[a][b] + (target - m.rad[a][b]) * .12;
+      if (m.rad[a][b] > .03) dot(g, X(a), Y(b), m.rad[a][b] * cell, a === b ? C.accent : C.tint, C.ink, 1.5);
+    }));
+    for (let i = 0; i < 5; i++){ label(g, String(i + 1), X(i), T + side + 16, {align: 'center'}); label(g, String(i + 1), L - 9, Y(i) + 4, {align: 'right'}); }
+    label(g, 'judge A', L + side / 2, T + side + 32, {align: 'center'});
+    vlabel(g, 'judge B', 14, T + side / 2, {align: 'center'});
+    const sx = L + side + 18;
+    label(g, 'Cohen κ', sx, T + 12);
+    label(g, kappa.toFixed(2), sx, T + 46, {font: BIG, col: C.ink});
+    label(g, 'agree', sx, T + 76);
+    label(g, Math.round(100 * po) + '%', sx, T + 110, {font: BIG, col: C.ink});
+  }
+});
+
+/* ---------- Fig. 5: five features in two dimensions; rotation is free, so it turns ---------- */
+fig('fig5', 5, {cap: 'cap5',
+  setup(r, w, h, f){
+    const n = 5, lam = 2, lr = .02;      // lam keeps lengths near one; much lower and features die instead
+    let W = Array.from({length: n}, () => { const a = 6.2832 * r(), q = .08 + .22 * r(); return [q * Math.cos(a), q * Math.sin(a)]; });
+    const trails = W.map(v => [v.slice()]);
+    for (let s = 0; s < 1500; s++){
+      const G = W.map(() => [0, 0]);
+      for (let i = 0; i < n; i++){
+        const nn = W[i][0] ** 2 + W[i][1] ** 2;
+        G[i][0] += 4 * lam * (nn - 1) * W[i][0]; G[i][1] += 4 * lam * (nn - 1) * W[i][1];
+        for (let j = 0; j < n; j++) if (j !== i){ const d = W[i][0] * W[j][0] + W[i][1] * W[j][1]; if (d > 0){ G[i][0] += 2 * d * W[j][0]; G[i][1] += 2 * d * W[j][1]; } }
+      }
+      W = W.map((v, i) => [v[0] - lr * G[i][0], v[1] - lr * G[i][1]]);
+      if (s % 3 === 0) W.forEach((v, i) => trails[i].push(v.slice()));
+    }
+    const ang = W.map(v => Math.atan2(v[1], v[0])), order = ang.map((a, i) => i).sort((a, b) => ang[a] - ang[b]);
+    let dev = 0; order.forEach((i, k) => { let gap = ang[order[(k + 1) % n]] - ang[i]; if (gap <= 0) gap += 6.2832; dev = Math.max(dev, Math.abs(gap * 180 / Math.PI - 360 / n)); });
+    f.cap.textContent = 'Five feature directions share two dimensions. Gradient descent on their interference, Σ relu(wᵢ·wⱼ)², with lengths held near one, runs from a random start (thin trails). ' + (dev < 2 ? `It ends in a pentagon, off by at most ${dev.toFixed(1)}°.` : `For this seed it has not reached a pentagon after 1,500 steps and is off by ${dev.toFixed(0)}°.`) + ' The figure turns slowly because rotation leaves the loss unchanged. Compare Elhage et al. (2022), Toy Models of Superposition.';
+    return {W, trails, order};
+  },
+  draw(g, w, h, t, m){
+    const cx = w / 2, cy = h / 2 + 6, S = Math.min(w, h) / 2 - 28, a = reduce.matches ? 0 : t * .05, ca = Math.cos(a), sa = Math.sin(a);
+    const P = v => [cx + (v[0] * ca - v[1] * sa) * S, cy - (v[0] * sa + v[1] * ca) * S];
+    g.setLineDash([4, 5]); line(g, m.order.concat(m.order[0]).map(i => P(m.W[i])), C.soft, 1.25); g.setLineDash([]);
+    m.trails.forEach(tr => line(g, tr.map(P), C.soft, 1.25));
+    m.trails.forEach(tr => { const p = P(tr[0]); dot(g, p[0], p[1], 2.6, C.panel, C.soft, 1.25); });
+    m.W.forEach(v => line(g, [[cx, cy], P(v)], C.ink, 2));
+    m.W.forEach(v => { const p = P(v); dot(g, p[0], p[1], 5.5, C.accent, C.ink, 1.5); });
+    dot(g, cx, cy, 3, C.ink);
+  }
+});
+
+/* ---------- Fig. 6: a risk surface and a search, replayed ---------- */
+fig('fig6', 6, {cap: 'cap6',
+  setup(r, w, h, f){
+    const ar = w / h, nx = 66, ny = Math.max(8, Math.round(nx / ar));
+    const B = [{x: ar * (.62 + .24 * r()), y: .24 + .52 * r(), s: .17 + .05 * r(), a: 1}];
+    for (let i = 0; i < 3; i++) B.push({x: ar * (.08 + .84 * r()), y: .1 + .8 * r(), s: .11 + .09 * r(), a: .3 + .38 * r()});
+    const F = (x, y) => { let s = 0; for (const b of B) s += b.a * Math.exp(-((x - b.x) ** 2 + (y - b.y) ** 2) / (2 * b.s * b.s)); return s; };
+    const grad = (x, y) => { let gx = 0, gy = 0; for (const b of B){ const e = b.a * Math.exp(-((x - b.x) ** 2 + (y - b.y) ** 2) / (2 * b.s * b.s)) / (b.s * b.s); gx -= e * (x - b.x); gy -= e * (y - b.y); } return [gx, gy]; };
+    const val = new Float32Array((nx + 1) * (ny + 1)); let fmax = 0;
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++){ const v = F(i / nx * ar, j / ny); val[j * (nx + 1) + i] = v; if (v > fmax) fmax = v; }
+    const PX = i => i / nx * w, PY = j => j / ny * h, Tf = .75 * fmax;
+    const march = (lv, onPoly, onSeg) => {
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){
+        const P = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], V = P.map(p => val[p[1] * (nx + 1) + p[0]]);
+        const n = V.reduce((s, v) => s + (v >= lv), 0); if (!n) continue;
+        if (n === 4){ if (onPoly) onPoly(P); continue; }
+        const pts = [], cr = [];
+        for (let k = 0; k < 4; k++){
+          const a = V[k], b = V[(k + 1) % 4], p = P[k], q = P[(k + 1) % 4];
+          if (a >= lv) pts.push(p);
+          if ((a >= lv) !== (b >= lv)){ const u = (lv - a) / (b - a), c = [p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])]; pts.push(c); cr.push(c); }
+        }
+        if (onPoly) onPoly(pts);
+        if (onSeg) for (let k = 0; k + 1 < cr.length; k += 2) onSeg(cr[k], cr[k + 1]);
+      }
+    };
+    const fill = new Path2D(), thin = new Path2D(), thick = new Path2D();
+    march(Tf, pts => { pts.forEach((p, i) => i ? fill.lineTo(PX(p[0]), PY(p[1])) : fill.moveTo(PX(p[0]), PY(p[1]))); fill.closePath(); });
+    for (let k = 1; k <= 7; k++){ const path = k === 6 ? thick : thin; march(fmax * k / 8, null, (a, b) => { path.moveTo(PX(a[0]), PY(a[1])); path.lineTo(PX(b[0]), PY(b[1])); }); }
+    let p = null, pv = Infinity;                          // start from the lowest of a few points near the left edge
+    for (let i = 0; i < 8; i++){ const q = [ar * (.05 + .12 * r()), .16 + .7 * r()], v = F(q[0], q[1]); if (v < pv){ pv = v; p = q; } }
+    let reached = 0, best = pv, bestAt = 0, steps = 0; const route = [p];
+    for (let s = 1; s <= 60 && !reached; s++){
+      const [gx, gy] = grad(p[0], p[1]), gn = Math.hypot(gx, gy) || 1;
+      p = [clamp(p[0] + .03 * gx / gn + .012 * gauss(r), .02, ar - .02), clamp(p[1] + .03 * gy / gn + .012 * gauss(r), .03, .97)];
+      route.push(p); steps = s;
+      const v = F(p[0], p[1]);
+      if (v > Tf) reached = s; else if (v > best + 1e-3){ best = v; bestAt = s; } else if (s - bestAt >= 8) break;
+    }
+    f.cap.textContent = 'Level sets of a simulated risk surface. A red-team search climbs it by noisy gradient ascent, replayed in a loop. ' + (reached ? `It enters the failure region (orange) after ${reached} steps.` : `After ${steps} steps it stalls on a lower peak, outside the failure region (orange).`);
+    return {fill, thin, thick, reached, pts: route.map(q => [q[0] / ar * w, q[1] * h])};
+  },
+  draw(g, w, h, t, m){
+    g.fillStyle = C.accent; g.fill(m.fill); stroke(g, m.fill, C.accent, 1);
+    stroke(g, m.thin, C.ink, 1.25); stroke(g, m.thick, C.ink, 2.25);
+    const pts = m.pts, n = pts.length - 1, dt = .13, u = reduce.matches ? n : Math.min(n, (t % (n * dt + 2.6)) / dt), i = Math.min(n - 1, Math.floor(u)), q = u - i;
+    const head = [pts[i][0] + q * (pts[i + 1][0] - pts[i][0]), pts[i][1] + q * (pts[i + 1][1] - pts[i][1])], done = pts.slice(0, i + 1).concat([head]);
+    g.setLineDash([2, 5]); line(g, pts, C.soft, 1.25); g.setLineDash([]);
+    line(g, done, C.panel, 6); line(g, done, C.ink, 2.5);
+    dot(g, pts[0][0], pts[0][1], 4.5, C.panel, C.ink, 1.5); label(g, 'start', pts[0][0] + 9, pts[0][1] + 15, {col: C.ink, font: MONOB});
+    if (!m.reached) cross(g, pts[n][0], pts[n][1], 4.5, C.ink, 2);
+    dot(g, head[0], head[1], 5, C.panel, C.ink, 2);
+  }
+});
+
+/* ---------- Fig. 7: Monte Carlo π on a rolling sample ---------- */
+fig('fig7', 7, {cap: 'cap7',
+  setup(r, w, h, f){
+    const N = 1200, pts = new Float32Array(2 * N); let k = 0;
+    for (let i = 0; i < N; i++){ const x = pts[2 * i] = r(), y = pts[2 * i + 1] = r(); k += x * x + y * y <= 1; }
+    const L = 14, T = 36, B = 14, side = Math.max(60, Math.min(h - T - B, w * .64 - L));
+    f.cap.textContent = `This figure is an experiment that keeps running. It holds ${fmt(N)} random points and replaces the oldest four times a second. The share under the arc estimates π, shown with a 95% interval.`;
+    return {N, pts, k, r, head: 0, acc: 0, t: null, L, T, side};
+  },
+  draw(g, w, h, t, m){
+    const {N, pts, L, T, side} = m, y0 = T + side;
+    if (!reduce.matches){
+      if (m.t != null) m.acc += clamp(t - m.t, 0, .25) * 4;
+      m.t = t;
+      while (m.acc >= 1){
+        m.acc -= 1; const i = m.head, ox = pts[2 * i], oy = pts[2 * i + 1], x = m.r(), y = m.r();
+        m.k += (x * x + y * y <= 1) - (ox * ox + oy * oy <= 1); pts[2 * i] = x; pts[2 * i + 1] = y; m.head = (i + 1) % N;
+      }
+    }
+    g.fillStyle = C.panel; g.fillRect(L, T, side, side);
+    g.beginPath(); g.moveTo(L, y0); g.lineTo(L + side, y0); g.arc(L, y0, side, 0, -Math.PI / 2, true); g.closePath(); g.fillStyle = C.accent; g.fill();
+    for (const inside of [true, false]){
+      g.beginPath();
+      for (let i = 0; i < N; i++){ const x = pts[2 * i], y = pts[2 * i + 1]; if ((x * x + y * y <= 1) !== inside) continue; const px = L + x * side, py = y0 - y * side; g.moveTo(px + 1.6, py); g.arc(px, py, 1.6, 0, 6.2832); }
+      g.fillStyle = inside ? C.on : C.soft; g.fill();
+    }
+    g.beginPath(); g.arc(L, y0, side, 0, -Math.PI / 2, true); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
+    g.strokeRect(L, T, side, side);
+    const nw = (m.head + N - 1) % N; dot(g, L + pts[2 * nw] * side, y0 - pts[2 * nw + 1] * side, 5.5, null, C.ink, 1.25);
+    const ph = m.k / N, est = 4 * ph, hw = 1.96 * 4 * Math.sqrt(ph * (1 - ph) / N), sx = L + side + 18;
+    label(g, 'π ≈', sx, T + 12);
+    label(g, est.toFixed(3), sx, T + 46, {font: BIG, col: C.ink});
+    label(g, '± ' + hw.toFixed(3), sx, T + 68);
+    label(g, 'n = ' + fmt(N), sx, T + 86);
+  }
+});
+
+/* ---------- Fig. 8: education, mathematics, vision; orange marks what moves ---------- */
+const isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+fig('fig8', 8, {cap: 'cap8',
+  setup(r, w, h, f){
+    const gap = Math.max(10, w * .035), lab = 22;
+    const s = Math.floor(Math.min((w - 2 * gap - 20) / 3, h - lab - 56)), x0 = Math.round((w - 3 * s - 2 * gap) / 2), y0 = Math.round((h - lab - s) / 2) + 8;
+    const xa = x0, xb = x0 + s + gap, xc = x0 + 2 * (s + gap);
+    // (a) power law of practice, fitted in log space
+    const A = .8 + .15 * r(), bt = .45 + .35 * r(), n = 14, obs = [];
+    for (let i = 1; i <= n; i++) obs.push(Math.min(.98, A * Math.pow(i, -bt) * Math.exp(.16 * gauss(r))));
+    let sx = 0, sy = 0, sxx = 0, sxy = 0;
+    obs.forEach((e, i) => { const lx = Math.log(i + 1), ly = Math.log(e); sx += lx; sy += ly; sxx += lx * lx; sxy += lx * ly; });
+    const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx), icpt = Math.exp((sy - slope * sx) / n);
+    const AX = i => xa + 10 + (i - 1) / (n - 1) * (s - 18), AY = e => y0 + s - 8 - e * (s - 16), law = tt => Math.min(1, icpt * Math.pow(tt, slope));
+    const fit = []; for (let i = 0; i <= 60; i++){ const tt = 1 + (n - 1) * i / 60; fit.push([AX(tt), AY(law(tt))]); }
+    // (b) Ulam spiral of primes, starting at seed − 1
+    const mm = 21, cs = s / mm, n0 = Math.max(1, SEED - 1), ulam = [];
+    let ux = 10, uy = 10, dx = 1, dy = 0, run = 1, done = 0, turns = 0;
+    for (let k = 0; k < mm * mm; k++){ ulam.push([xb + ux * cs, y0 + uy * cs, isPrime(n0 + k)]); ux += dx; uy += dy; if (++done === run){ done = 0; [dx, dy] = [dy, -dx]; if (++turns % 2 === 0) run++; } }
+    // (c) Sobel edges of a generated shape
+    const q = 26, cq = s / q, cxs = q * (.36 + .12 * r()), cys = q * (.4 + .12 * r()), rad = q * (.2 + .06 * r()), rx = q * (.46 + .1 * r()), ry = q * (.44 + .1 * r()), rs = q * (.26 + .08 * r());
+    const img = Array.from({length: q}, (_, j) => Array.from({length: q}, (_, i) => +(Math.hypot(i + .5 - cxs, j + .5 - cys) <= rad || (i >= rx && i < rx + rs && j >= ry && j < ry + rs)))), edges = [];
+    for (let j = 1; j < q - 1; j++) for (let i = 1; i < q - 1; i++){
+      const gx = img[j - 1][i + 1] + 2 * img[j][i + 1] + img[j + 1][i + 1] - img[j - 1][i - 1] - 2 * img[j][i - 1] - img[j + 1][i - 1];
+      const gy = img[j + 1][i - 1] + 2 * img[j + 1][i] + img[j + 1][i + 1] - img[j - 1][i - 1] - 2 * img[j - 1][i] - img[j - 1][i + 1];
+      if (!img[j][i] && Math.abs(gx) + Math.abs(gy) >= 2) edges.push([i, j]);
+    }
+    f.cap.textContent = `(a) A power law of practice fitted to ${n} simulated attempts, exponent ${minus(slope.toFixed(2))}. (b) Primes on an Ulam spiral that starts at seed − 1 = ${n0}.` + (n0 === 41 ? ' At 41, Euler’s polynomial n² + n + 41 fills a whole diagonal.' : '') + ' (c) A 3 × 3 Sobel kernel scans a generated shape for edges. Orange marks what moves.';
+    return {s, y0, xa, xb, xc, n, obs, fit, AX, AY, law, cs, ulam, q, cq, img, edges};
+  },
+  draw(g, w, h, t, m){
+    const {s, y0, xa, xb, xc, n, cs, q, cq} = m;
+    line(g, m.fit, C.ink, 1.75);
+    m.obs.forEach((e, i) => dot(g, m.AX(i + 1), m.AY(e), 3, C.tint, C.ink, 1.25));
+    line(g, [[xa, y0], [xa, y0 + s], [xa + s, y0 + s]], C.ink, 2);
+    const tt = 1 + (n - 1) * (.5 - .5 * Math.cos(t * .45)); dot(g, m.AX(tt), m.AY(m.law(tt)), 4, C.accent, C.ink, 1.5);
+    g.fillStyle = C.ink; for (const [x, y, p] of m.ulam) if (p) g.fillRect(x + .5, y + .5, cs - 1, cs - 1);
+    const cur = m.ulam[Math.floor(t * 12) % m.ulam.length]; g.fillStyle = C.accent; g.fillRect(cur[0] - .5, cur[1] - .5, cs + 1, cs + 1);
+    g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(xb, y0, s, s);
+    g.fillStyle = C.tint; m.img.forEach((row, j) => row.forEach((v, i) => { if (v) g.fillRect(xc + i * cq - .25, y0 + j * cq - .25, cq + .5, cq + .5); }));
+    g.fillStyle = C.ink; for (const [i, j] of m.edges) g.fillRect(xc + i * cq + .25, y0 + j * cq + .25, cq - .5, cq - .5);
+    g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(xc, y0, s, s);
+    const ki = Math.floor(t * 18) % ((q - 2) * (q - 2)), kx = ki % (q - 2), ky = Math.floor(ki / (q - 2));
+    g.strokeStyle = C.accent; g.lineWidth = 2.25; g.strokeRect(xc + kx * cq, y0 + ky * cq, 3 * cq, 3 * cq);
+    [['(a) education', xa], ['(b) mathematics', xb], ['(c) vision', xc]].forEach(([tx, x]) => label(g, w < 330 ? tx.slice(0, 3) : tx, x + s / 2, y0 + s + 18, {align: 'center'}));
+  }
+});
+
+/* ---------- Fig. 9: an illustration of the AI review process ---------- */
+fig('fig9', 9, {
+  setup(r){ return {lanes: 3 + Math.floor(r() * 3)}; },
+  draw(g, w, h, t, m){
+    const lanes = m.lanes, small = w < 520;
+    const c = h * .56, spread = Math.min(h * .19, 60), ex = h * .21;
+    const xin = w * .05, xs = w * .15, xr = w * .31, xb = w * .47, xm = w * .63, xd = w * .79, xo = w * .96;
+    const sm = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+    const off = j => spread * (2 * j / (lanes - 1) - 1);
+    const laneY = (j, x) => x <= xs || x >= xm ? c : x <= xr ? c + off(j) * sm((x - xs) / (xr - xs)) : x <= xb ? c + off(j) : c + off(j) * (1 - sm((x - xb) / (xm - xb)));
+    const exitY = (acc, x) => c + (acc ? -1 : 1) * ex * sm((x - xd) / ((xo - xd) * .7));
+    const curve = (fy, a, b) => { const p = []; for (let i = 0; i <= 56; i++){ const x = a + (b - a) * i / 56; p.push([x, fy(x)]); } return p; };
+    line(g, [[xin, c], [xs, c]], C.ink, 1.5);
+    for (let j = 0; j < lanes; j++) line(g, curve(x => laneY(j, x), xs, xm), C.ink, 1.5);
+    line(g, [[xm, c], [xd, c]], C.ink, 1.5);
+    line(g, curve(x => exitY(true, x), xd, xo), C.ink, 1.5);
+    line(g, curve(x => exitY(false, x), xd, xo), C.ink, 1.5);
+    // who writes what: a brace over every stage a model writes
+    const by = c - spread - (small ? 15 : 22), bh = small ? 9 : 13, ly = by - bh - 8, half = small ? 24 : 42;
+    brace(g, xr - half, xr + half, by, by - bh, 5.2 * 2 * half / bh, C.accent, 2.5);
+    brace(g, xm - 20, xd + (small ? 12 : 20), by, by - bh, 5.2 * (xd - xm + 40) / bh, C.accent, 2.5);
+    label(g, 'authors', xin, ly);
+    label(g, 'AI', xr, ly, {align: 'center', col: C.ink, font: MONOB});
+    label(g, 'AI', (xm + xd) / 2, ly, {align: 'center', col: C.ink, font: MONOB});
+    // papers in flight
+    const paper = (x, y, fill, k = 1) => { const pw = 9 * k, pp = 12 * k; g.fillStyle = fill; g.fillRect(x - pw / 2, y - pp / 2, pw, pp); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(x - pw / 2, y - pp / 2, pw, pp); };
+    const Pn = small ? 4 : 6, T = 12;
+    for (let p = 0; p < Pn; p++){
+      const phs = t / T + p / Pn, cyc = Math.floor(phs), x = xin + (phs - cyc) * (xo - xin);
+      const q = mulberry32((Math.imul(SEED, 7919) + p * 104729 + cyc * 1299709) >>> 0); q(); const acc = q() < .5;
+      if (x < xs || (x >= xm && x < xd)) paper(x, c, C.panel);
+      else if (x < xm) for (let j = 0; j < lanes; j++) paper(x, laneY(j, x), C.panel, .82);
+      else paper(x, exitY(acc, x), acc ? C.accent : C.panel);
+    }
+    // stations: reviews, meta-review, decision
+    for (let j = 0; j < lanes; j++) dot(g, xr, laneY(j, xr), small ? 5.5 : 8, C.tint, C.ink, 1.5);
+    dot(g, xm, c, small ? 9 : 12, C.accent, C.ink, 2);
+    const d = small ? 10 : 13; g.beginPath(); g.moveTo(xd - d, c); g.lineTo(xd, c - d); g.lineTo(xd + d, c); g.lineTo(xd, c + d); g.closePath(); g.fillStyle = C.panel; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
+    const rowA = small ? h - 25 : h - 14, rowB = small ? h - 11 : h - 14;
+    label(g, 'submission', xin, rowA);
+    label(g, 'reviews', xr, rowB, {align: 'center'});
+    label(g, 'meta-review', xm, rowB, {align: 'center'});
+    label(g, 'decision', xd, rowA, {align: 'center'});
+    label(g, 'accept', xo, small ? c - ex - 9 : c - ex + 18, {align: 'right', col: C.ink, font: MONOB});   // outside the tracks on a phone, clear of passing papers
+    label(g, 'reject', xo, small ? c + ex + 17 : c + ex - 10, {align: 'right', col: C.ink, font: MONOB});
+  }
+});
+
+/* ---------- Fig. 10: a page as a machine reads it ---------- */
+fig('fig10', 10, {
+  setup(r, w, h){
+    const ph = h - 44, pw = Math.min(ph * .74, w * .5), x0 = Math.round(w * .5 - pw * .86), y0 = 30, mx = pw * .12, iw = pw - 2 * mx, lh = (ph - 2 * mx) / 31;
+    const rows = [], gaps = []; let y = y0 + mx + lh * .5;
+    const para = (n, ind) => { for (let i = 0; i < n; i++){ rows.push({k: 'text', x: x0 + mx + ind, y, w: (iw - 2 * ind) * (i === n - 1 ? .35 + .4 * r() : .9 + .1 * r())}); y += lh; } };
+    rows.push({k: 'title', x: x0 + mx, y: y + lh * .3, w: iw * (.5 + .3 * r())}); y += lh * 2.6;
+    para(4, iw * .08); gaps.push(y); y += lh;
+    para(5, 0); gaps.push(y); y += lh;
+    rows.push({k: 'fig', x: x0 + mx + iw * .14, y: y - lh * .4, w: iw * .72, h: lh * 5.2}); y += lh * 6;
+    para(5, 0); gaps.push(y); y += lh;
+    para(4, 0);
+    rows.push({k: 'hidden', x: x0 + mx, y: gaps[Math.floor(r() * gaps.length)], w: iw * (.6 + .3 * r())});
+    return {x0, y0, pw, ph, lh, rows, total: rows.filter(q => q.k === 'text').length};
+  },
+  draw(g, w, h, t, m){
+    const {x0, y0, pw, ph, lh} = m, tw = Math.max(2, lh * .36);
+    const sy = reduce.matches ? y0 + ph + 4 : y0 - 4 + (ph + 8) * (.5 - .5 * Math.cos(t * .55));
+    g.fillStyle = C.rule; g.fillRect(x0 + 6, y0 + 6, pw, ph);
+    g.fillStyle = C.panel; g.fillRect(x0, y0, pw, ph); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(x0, y0, pw, ph);
+    let read = 0, found = null;
+    for (const q of m.rows){
+      const on = (q.k === 'fig' ? q.y + q.h / 2 : q.y) < sy, col = on ? C.ink : C.rule;
+      if (q.k === 'text'){ read += on; line(g, [[q.x, q.y], [q.x + q.w, q.y]], col, tw); }
+      else if (q.k === 'title') line(g, [[q.x, q.y], [q.x + q.w, q.y]], col, tw * 2.2);
+      else if (q.k === 'fig'){
+        g.strokeStyle = col; g.lineWidth = 1.5; g.strokeRect(q.x, q.y, q.w, q.h);
+        const p = []; for (let i = 0; i <= 24; i++) p.push([q.x + 6 + (q.w - 12) * i / 24, q.y + q.h - 5 - (q.h - 10) * sig((i / 24 - .5) * 9)]);
+        line(g, p, col, 1.5);
+      }
+      else if (on) found = q;
+    }
+    const lx = x0 + pw + 16;
+    if (found){
+      line(g, [[found.x, found.y], [found.x + found.w, found.y]], C.accent, tw * 1.3);
+      line(g, [[found.x + found.w + 7, found.y], [lx - 5, found.y]], C.ink, 1);
+      label(g, 'hidden text', lx, found.y + 4, {col: C.ink, font: MONOB});
+    }
+    line(g, [[x0 - 9, sy], [x0 + pw + 9, sy]], C.accent, 2.25); dot(g, x0 - 9, sy, 3, C.accent); dot(g, x0 + pw + 9, sy, 3, C.accent);
+    label(g, `read ${read}/${m.total}`, lx, y0 + 12);
+  }
+});
+
+/* ---------- Fig. 11: a body-centred cubic cell on its corner ---------- */
+fig('fig11', 11, {
+  setup(r){
+    const V = [], E = [];
+    for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) V.push([x, y, z]);
+    V.push([0, 0, 0]);
+    for (let i = 0; i < 8; i++){ for (let j = i + 1; j < 8; j++) if (V[i].filter((v, k) => v !== V[j][k]).length === 1) E.push([i, j]); E.push([i, 8]); }
+    return {V, E, phase: r() * 6.2832};
+  },
+  draw(g, w, h, t, m){
+    const s2 = Math.SQRT2, s3 = Math.sqrt(3), s6 = Math.sqrt(6);
+    const phi = t * .22 + m.phase, tilt = -.3, S = (h / 2 - 12) / 2.3, cx = w / 2, cy = h / 2 + 4;
+    const P = m.V.map(([x, y, z]) => {
+      let a = (x - y) / s2, b = (x + y + z) / s3, c = (x + y - 2 * z) / s6;      // b runs along the body diagonal
+      [a, c] = [a * Math.cos(phi) + c * Math.sin(phi), -a * Math.sin(phi) + c * Math.cos(phi)];
+      [b, c] = [b * Math.cos(tilt) - c * Math.sin(tilt), b * Math.sin(tilt) + c * Math.cos(tilt)];
+      const k = 8 / (8 - c);
+      return {x: cx + a * k * S, y: cy - b * k * S, z: c, k};
+    });
+    const items = [];
+    m.E.forEach(([i, j]) => items.push({z: (P[i].z + P[j].z) / 2, tube: [P[i], P[j]]}));
+    P.forEach(p => items.push({z: p.z, ball: p}));
+    items.sort((a, b) => a.z - b.z);
+    for (const it of items){
+      if (it.tube){ const [a, b] = it.tube, tw = Math.max(5, .13 * S * (a.k + b.k) / 2); line(g, [[a.x, a.y], [b.x, b.y]], C.ink, tw); line(g, [[a.x, a.y], [b.x, b.y]], C.panel, tw - 3.5); }
+      else dot(g, it.ball.x, it.ball.y, .37 * S * it.ball.k, C.accent, C.ink, 2);
+    }
+  }
+});
+
+/* ---------- a paper grain over the title field, from a fixed seed ---------- */
+(function grain(){
+  try {
+    const n = 180, c = document.createElement('canvas'); c.width = c.height = n;
+    const x = c.getContext('2d'), d = x.createImageData(n, n), r = mulberry32(1960);
+    for (let i = 0; i < n * n; i++){ const v = r() < .5 ? 0 : 255; d.data[4 * i] = d.data[4 * i + 1] = d.data[4 * i + 2] = v; d.data[4 * i + 3] = Math.floor(r() * 16); }
+    x.putImageData(d, 0, 0); root.style.setProperty('--grain', `url(${c.toDataURL()})`);
+  } catch (e) { /* the fields stay flat */ }
+})();
+
+/* ---------- name fitting, seed, theme, motion ---------- */
+const nameEl = $('#name'), nameTxt = $('#nameTxt');
+function fitName(){
+  nameEl.style.fontSize = ''; nameEl.style.whiteSpace = '';
+  const avail = nameEl.clientWidth; if (avail < 700) return;
+  nameEl.style.whiteSpace = 'nowrap'; nameEl.style.fontSize = '40px';
+  const nat = nameTxt.getBoundingClientRect().width;
+  nameEl.style.fontSize = Math.min(60, 40 * avail / nat * .985).toFixed(2) + 'px';
+}
+function setSeed(s){
+  SEED = s;
+  $$('[data-seed]').forEach(e => e.textContent = s);
+  $$('[data-reset]').forEach(e => e.hidden = s === 42);
+  paintAll();
+}
+$$('[data-resample]').forEach(b => b.addEventListener('click', () => setSeed(1 + Math.floor(Math.random() * 9999))));
+$$('[data-reset]').forEach(b => b.addEventListener('click', () => { setSeed(42); $('#resample').focus(); }));
+
+const retheme = () => { readColours(); paintAll(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+new MutationObserver(retheme).observe(root, {attributes: true, attributeFilter: ['data-theme']});
+
+if ('ResizeObserver' in window){ const ro = new ResizeObserver(es => es.forEach(e => { const f = figs.find(x => x.cv === e.target); if (f) paint(f); })); figs.forEach(f => ro.observe(f.cv)); }
+window.addEventListener('resize', fitName);
+if ('IntersectionObserver' in window){ const io = new IntersectionObserver(es => es.forEach(e => { const f = figs.find(x => x.cv === e.target); if (f) f.seen = e.isIntersecting; }), {rootMargin: '60px'}); figs.forEach(f => io.observe(f.cv)); }
+
+let raf = 0, last = 0;                                   // every figure moves, at about thirty frames a second, only while on screen
+function loop(now){ raf = requestAnimationFrame(loop); if (now - last < 30) return; last = now; const t = now / 1000; for (const f of figs) if (f.seen) paint(f, t); }
+function motion(){ cancelAnimationFrame(raf); if (!reduce.matches) raf = requestAnimationFrame(loop); else paintAll(); }
+reduce.addEventListener('change', motion);
+
+readColours(); fitName(); paintAll(); motion();
+if (document.fonts && document.fonts.ready){
+  Promise.all([document.fonts.load('800 30px Archivo'), document.fonts.load('600 11px "JetBrains Mono"'), document.fonts.ready]).then(() => { fitName(); paintAll(); }).catch(() => {});
+}
+})();
+</script>
+
+<script id="role-slider-script">(() => {
+  const slider = document.getElementById('ai-role-focus');
+  const controls = document.getElementById('role-slider-controls');
+  const discovery = document.getElementById('role-discovery');
+  if (!slider || !controls || !discovery) return;
+  const plot = slider.closest('.role-plot');
+  const notes = [
+    ['Conference', 'Bring a benchmark, a finding, or a thorny evaluation question to discuss with other researchers.'],
+    ['Both roles', 'At BRACE, the systems we study also take a turn as reviewers.'],
+    ['Experiment', 'Can AI fairly represent a paper’s argument? We are adopting an AI-only review system, with a way for authors to flag significant misreadings of their work.']
+  ];
+  let current = -1;
+  function showRole() {
+    const value = Number(slider.value);
+    plot.style.setProperty('--conference-glow', (12 * (1 - value / 100)) + '%');
+    plot.style.setProperty('--experiment-glow', (12 * value / 100) + '%');
+    const region = value < 34 ? 0 : value > 66 ? 2 : 1;
+    if (region === current) return;
+    current = region;
+    slider.setAttribute('aria-valuetext', notes[region][0]);
+    discovery.textContent = notes[region][1];
+  }
+  slider.addEventListener('input', showRole);
+  showRole();
+  controls.hidden = false;
+})();</script>
+</body></html>
