@@ -218,7 +218,7 @@ a{color:inherit}
 .band .panel{color:var(--text)}
 .band .panel canvas{aspect-ratio:3/1}
 .band .panel .cap{border-top:var(--line) solid var(--ink);padding:.7rem 1rem .8rem}
-.pledges{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem clamp(1rem,2.4vw,2rem)}
+.pledges{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem clamp(1rem,2.4vw,2rem)}
 .pledges li{border-top:var(--line) solid var(--ink);padding-top:.8rem;min-width:0}
 .pledges .mono{display:block;color:var(--accent-text);margin-bottom:.45rem;font-weight:600}
 .pledges p{margin:0;font-size:1.04rem;line-height:1.42}
@@ -270,9 +270,10 @@ footer strong{color:var(--ink);font-weight:600}
   .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:1000px){
-  .pledges,.roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
+  .pledges{grid-template-columns:minmax(0,1fr)}
   .hero-foot,.split,.band .cols,.practical,.panel.reg,footer .wrap{grid-template-columns:minmax(0,1fr)}
   .band .panel canvas{aspect-ratio:4/3}
 }
@@ -440,7 +441,6 @@ footer strong{color:var(--ink);font-weight:600}
         <li><span class="mono">AI-only review</span><p>By submitting, authors agree to AI processing of their paper. AI generates the reviews, meta-review and acceptance decision. BRACE compares independent AI reviewers with a review that explicitly checks how the paper connects claims and evidence.</p></li>
         <li><span class="mono">No standard rebuttal</span><p>Authors can respond to their AI-reviews to flag a material misreading, including a parsing error, or a point where they disagree with the assessment, and explain why. There is no back-and-forth with the reviewers, but they can ask for the review to be reassessed.</p></li>
         <li><span class="mono">Protocol first, publication later</span><p>The review protocol is set in advance. BRACE plans to publish it after the conference.</p></li>
-        <li><span class="mono">Research use</span><p>In the submission form, authors give permission for their submission and its review data to be used in BRACE’s open research project on AI peer review. <mark class="opt-out">Authors can opt out at any time by emailing <a href="mailto:datalab@vub.be">datalab@vub.be</a>.</mark> Accepted papers and their reviews will be made public on OpenReview.</p></li>
       </ul>
     </div>
   </section>
@@ -465,7 +465,7 @@ footer strong{color:var(--ink);font-weight:600}
         <figure class="panel">
           <span class="tag">Fig. 10</span>
           <canvas id="fig10" style="--pc:var(--p5)" role="img" aria-label="A page being read from top to bottom by a scanning line. A line of hidden text turns orange when the scan reaches it."></canvas>
-          <figcaption class="txt"><p class="cap" id="cap10">Illustration for rule 5. Type that a human cannot see on the page is ordinary text to a machine reader. The orange line is a simulated hidden instruction, and it shows as soon as the scan reaches it.</p></figcaption>
+          <figcaption class="txt"><p class="cap" id="cap10">Type that a human cannot see on the page is ordinary text to a machine reader. The orange line is a simulated hidden instruction, and it shows as soon as the scan reaches it.</p></figcaption>
         </figure>
       </div>
 
@@ -520,7 +520,6 @@ footer strong{color:var(--ink);font-weight:600}
           <figure class="panel">
             <span class="tag">Fig. 11</span>
             <canvas id="fig11" style="--pc:var(--p3)" role="img" aria-label="A rotating body-centred cubic unit cell balanced on one corner: nine spheres joined by twenty tubes, the shape of the Atomium."></canvas>
-            <figcaption class="txt"><p class="cap">A body-centred cubic unit cell balanced on one corner, with nine atoms and twenty bonds. Enlarged 165 billion times in steel, it is the Atomium.</p></figcaption>
           </figure>
             <div class="panel venue-map">
               <iframe title="Google Maps showing Universitaire Stichting, Egmontstraat 11, Brussels" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
