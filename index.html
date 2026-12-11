@@ -889,6 +889,7 @@ fig('fig9', 9, {
     brace(g, xm - 20, xd + (small ? 12 : 20), by, by - bh, 5.2 * (xd - xm + 40) / bh, C.accent, 2.5);
     label(g, 'authors', xin, ly);
     label(g, 'AI', xr, ly, {align: 'center', col: C.ink, font: MONOB});
+    label(g, 'authors', xb, ly, {align: 'center'});
     label(g, 'AI', (xm + xd) / 2, ly, {align: 'center', col: C.ink, font: MONOB});
     // papers in flight
     const paper = (x, y, fill, k = 1) => { const pw = 9 * k, pp = 12 * k; g.fillStyle = fill; g.fillRect(x - pw / 2, y - pp / 2, pw, pp); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(x - pw / 2, y - pp / 2, pw, pp); };
@@ -902,11 +903,13 @@ fig('fig9', 9, {
     }
     // stations: reviews, meta-review, decision
     for (let j = 0; j < lanes; j++) dot(g, xr, laneY(j, xr), small ? 5.5 : 8, C.tint, C.ink, 1.5);
+    const gh = 2 * spread + 20; g.fillStyle = C.panel; g.fillRect(xb - 5, c - gh / 2, 10, gh); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(xb - 5, c - gh / 2, 10, gh);
     dot(g, xm, c, small ? 9 : 12, C.accent, C.ink, 2);
     const d = small ? 10 : 13; g.beginPath(); g.moveTo(xd - d, c); g.lineTo(xd, c - d); g.lineTo(xd + d, c); g.lineTo(xd, c + d); g.closePath(); g.fillStyle = C.panel; g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
     const rowA = small ? h - 25 : h - 14, rowB = small ? h - 11 : h - 14;
     label(g, 'submission', xin, rowA);
     label(g, 'reviews', xr, rowB, {align: 'center'});
+    label(g, 'rebuttal', xb, rowA, {align: 'center'});
     label(g, 'meta-review', xm, rowB, {align: 'center'});
     label(g, 'decision', xd, rowA, {align: 'center'});
     label(g, 'accept', xo, small ? c - ex - 9 : c - ex + 18, {align: 'right', col: C.ink, font: MONOB});   // outside the tracks on a phone, clear of passing papers
