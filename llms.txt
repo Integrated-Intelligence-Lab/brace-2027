@@ -1,9 +1,26 @@
-# BRACE 2027
+# BRACE 2027 — Brussels Research on AI Capabilities and Evaluation
 
-> Brussels Research on AI Capabilities and Evaluation. 22–23 April 2027 at the Universitaire Stichting in Brussels.
+> BRACE is a conference on evaluating AI systems and using AI as an evaluator. It takes place on 22–23 April 2027 at the Universitaire Stichting in Brussels, Belgium. Paper submissions close on 15 February 2027.
 
-## Conference information
+The Data Analytics Lab at Vrije Universiteit Brussel (VUB) organises BRACE. As a scientific experiment, AI systems produce the reviews, meta-reviews and acceptance decisions. You can attend without submitting a paper.
 
-- [Conference website](https://integrated-intelligence-lab.github.io/brace-2027/): Topics, important dates, and the AI-only review experiment.
-- [Call for papers](https://integrated-intelligence-lab.github.io/brace-2027/#submit): Scope and submission guidelines.
-- [VUB registration](https://www.vub.be/en/brace-2027-registration): Official form and fees. No paper submission is required to attend.
+## For authors
+
+- [Important dates](https://integrated-intelligence-lab.github.io/brace-2027/#dates): Submissions close on 15 February 2027. Reviews are released on 8 March, author responses are due on 15 March and acceptance notifications follow on 22 March 2027.
+- [Research topics](https://integrated-intelligence-lab.github.io/brace-2027/#topics): BRACE welcomes work on AI agents and tools, benchmarks, meta-evaluation, LLM-as-a-judge methods, reasoning, interpretability, responsible and safe AI, research automation, synthetic data and domain-specific evaluation.
+- [Call for papers and submission guidelines](https://integrated-intelligence-lab.github.io/brace-2027/#submit): The single track is non-archival. Papers under review or accepted elsewhere are welcome if the other venue permits it. Empirical, methodological, theoretical and position papers, benchmarks and negative results are welcome.
+- [Manuscript requirements](https://integrated-intelligence-lab.github.io/brace-2027/#submit): Submit an English PDF with selectable text through OpenReview. No template is required. Around nine pages of main text are encouraged, excluding references and appendices. There is no strict page limit. Disclose AI assistance. Attempts to steer reviewers, including hidden instructions, lead to rejection without review.
+- [AI peer review experiment](https://integrated-intelligence-lab.github.io/brace-2027/#experiment): Submission implies consent to AI processing. Authors can flag a misreading or explain a disagreement and request reassessment. There is no back-and-forth with reviewers.
+- [Presentation requirement](https://integrated-intelligence-lab.github.io/brace-2027/#submit): At least one author of each accepted paper must register and present in person in Brussels.
+
+## For attendees
+
+- [Venue](https://integrated-intelligence-lab.github.io/brace-2027/#venue): Universitaire Stichting, Egmontstraat 11, 1000 Brussels, Belgium.
+- [Keynote speakers](https://integrated-intelligence-lab.github.io/brace-2027/#keynotes): Samuel Klein (Public AI) and Vlasta Sikimić (Eindhoven University of Technology).
+- [Registration and fees](https://integrated-intelligence-lab.github.io/brace-2027/#register): Early registration closes on 29 March 2027 and regular registration on 9 April 2027. PhD students pay €180 early or €200 regular. Other academics pay €260 early or €300 regular. Fees include sessions, coffee breaks and lunches. The optional reception and walking dinner on 22 April cost €65 extra.
+- [VUB registration form](https://www.vub.be/en/brace-2027-registration): Academic participants register and pay through VUB. Industry and company representatives should apply by email to datalab@vub.be. Places are limited and require committee approval.
+
+## Official information
+
+- [BRACE 2027 conference website](https://integrated-intelligence-lab.github.io/brace-2027/): Current dates, policies and announcements.
+- [Organising committee](https://integrated-intelligence-lab.github.io/brace-2027/#people): Vincent Ginis, Andres Algaba, Marthe Ballon and Seorin Kim. For questions, email seorin.kim@vub.be or marthe.ballon@vub.be.
