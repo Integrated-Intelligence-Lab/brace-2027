@@ -11,7 +11,7 @@ The Data Analytics Lab at Vrije Universiteit Brussel (VUB) organises BRACE. As a
 - [Call for papers and submission guidelines](https://integrated-intelligence-lab.github.io/brace-2027/#submit): The single track is non-archival. Papers under review or accepted elsewhere are welcome if the other venue permits it. Empirical, methodological, theoretical and position papers, benchmarks and negative results are welcome.
 - [Manuscript requirements](https://integrated-intelligence-lab.github.io/brace-2027/#submit): Submit an English PDF with selectable text through OpenReview. No template is required. Around nine pages of main text are encouraged, excluding references and appendices. There is no strict page limit. Disclose AI assistance. Attempts to steer reviewers, including hidden instructions, lead to rejection without review.
 - [AI peer review experiment](https://integrated-intelligence-lab.github.io/brace-2027/#experiment): Submission implies consent to AI processing. Authors can flag a misreading or explain a disagreement and request reassessment. There is no back-and-forth with reviewers.
-- [Presentation requirement](https://integrated-intelligence-lab.github.io/brace-2027/#submit): At least one author of each accepted paper must register and present in person in Brussels.
+- [Presentation requirement](https://integrated-intelligence-lab.github.io/brace-2027/#submit): At least one author of each accepted paper must register and present in person in Brussels. Each presenting author can present at most 2 papers. There is no limit on co-authored papers.
 
 ## For attendees
 
@@ -23,4 +23,4 @@ The Data Analytics Lab at Vrije Universiteit Brussel (VUB) organises BRACE. As a
 ## Official information
 
 - [BRACE 2027 conference website](https://integrated-intelligence-lab.github.io/brace-2027/): Current dates, policies and announcements.
-- [Organising committee](https://integrated-intelligence-lab.github.io/brace-2027/#people): Vincent Ginis, Andres Algaba, Marthe Ballon and Seorin Kim. For questions, email seorin.kim@vub.be or marthe.ballon@vub.be.
+- [Organising committee](https://integrated-intelligence-lab.github.io/brace-2027/#people): Vincent Ginis, Andres Algaba, Marthe Ballon and Seorin Kim. For questions, email datalab@vub.be.
